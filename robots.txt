@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://traderstats.scheplick.com/sitemap.xml
