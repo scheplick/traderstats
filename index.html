@@ -32,6 +32,8 @@
   footer{margin-top:50px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);padding-top:18px}
   @media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
   @media (max-width:600px){.grid,.kpis{grid-template-columns:1fr}h1{font-size:30px}}
+
+  .study{background:var(--card,#151e2c);border:1px solid var(--border,#303b50);border-radius:12px;padding:20px;margin:25px 0}.study h2{margin:0 0 6px}.inputs,.app-links{display:flex;flex-wrap:wrap;gap:16px;align-items:end}.inputs label{display:grid;gap:4px}.inputs input,.inputs select{font:inherit;max-width:150px;color:inherit;background:#151d2a;border:1px solid #657487;padding:7px;border-radius:5px}.inputs{margin:14px 0}.study output{display:block;min-height:1.7em;font-weight:700;font-variant-numeric:tabular-nums}.study a,footer a,.kpi a,.card a{color:#95d9ff}.app-links{margin-top:10px}a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fabb67;outline-offset:3px}
 </style>
 
 <link rel="canonical" href="https://traderstats.scheplick.com/">
@@ -45,41 +47,55 @@ if (['scheplick.com', 'www.scheplick.com'].includes(location.hostname)) {
 <div class="wrap">
   <div class="nav">
     <div class="brand"><span class="logo"></span> TraderStats <small>by scheplick</small></div>
-    <small>Updated May 2026</small>
+    <small>Reviewed November 2026</small>
   </div>
   <h1>The hard numbers behind trading.</h1>
-  <p class="lede">Most traders lose because they don't respect the math. This is the dashboard of the uncomfortable statistics that actually drive outcomes — win rates, drawdowns, fees, and behavior.</p>
+  <p class="lede">Compare research on day-trader outcomes with the trade math you can test on your own numbers.</p>
   <div class="kpis">
-    <div class="kpi red"><div class="lbl">Day traders who lose money</div><div class="val">~70%</div><div class="sub">Across multi-year studies</div></div>
-    <div class="kpi amber"><div class="lbl">Consistently profitable 5+ yrs</div><div class="val">~1%</div><div class="sub">Of active retail day traders</div></div>
-    <div class="kpi violet"><div class="lbl">Active funds beating S&P over 15y</div><div class="val">~15%</div><div class="sub">SPIVA, net of fees</div></div>
-    <div class="kpi green"><div class="lbl">US equity volume from algos</div><div class="val">~90%</div><div class="sub">HFT and systematic</div></div>
+    <div class="kpi red"><div class="lbl">Persistent futures day traders who lost money</div><div class="val">97%</div><div class="sub">Brazil · began 2013–15 · traded at least 300 days</div></div>
+    <div class="kpi amber"><div class="lbl">Predictably profitable after fees</div><div class="val">&lt;1%</div><div class="sub">Taiwan day traders · 1992–2006</div></div>
+    <div class="kpi violet"><div class="lbl">Active large-cap funds trailing the S&amp;P 500</div><div class="val">65%</div><div class="sub">United States · calendar 2024</div></div>
+    <div class="kpi green"><div class="lbl">Gain needed after a 50% loss</div><div class="val">100%</div><div class="sub">Recovery to the original capital</div></div>
   </div>
+<section class="study"><h2>What is a trade worth after costs?</h2><p>Enter your win rate, average win, average loss, and total round-trip costs in dollars per trade.</p><div class="inputs"><label>Win rate (%)<input id="rate" type="number" min="0" max="100" step="any" value="50"></label><label>Average win ($)<input id="win" type="number" min="0" step="any" value="150"></label><label>Average loss ($)<input id="loss" type="number" min="0" step="any" value="100"></label><label>Round-trip cost ($)<input id="cost" type="number" min="0" step="any" value="5"></label></div><output id="expectancy" aria-live="polite"></output></section>
   <div class="section-title">The math of risk</div>
   <div class="grid">
     <div class="card"><h3><span class="dot" style="background:#ef4444"></span>Drawdown asymmetry</h3><p>A 50% loss requires a 100% gain to recover. A 20% loss only needs +25%. Position sizing is everything.</p></div>
-    <div class="card"><h3><span class="dot" style="background:#f59e0b"></span>Kelly is brutal</h3><p>Full Kelly sizing produces a ~50% drawdown in the average path. Most pros use half-Kelly or less.</p></div>
-    <div class="card"><h3><span class="dot" style="background:#22d3ee"></span>Edge erodes fast</h3><p>Average alpha decay for a published equity factor is ~58% post-publication.</p></div>
+    <div class="card"><h3><span class="dot" style="background:#f59e0b"></span>Sizing a loss</h3><p>Risking 2% of remaining capital on each of ten losing trades leaves about 81.7% of the starting balance.</p></div>
+    <div class="card"><h3><span class="dot" style="background:#22d3ee"></span>Costs can erase an edge</h3><p>A $3 expected gain per trade before costs becomes a $2 expected loss after $5 of round-trip costs.</p></div>
   </div>
   <div class="section-title">Volatility and tape</div>
   <div class="grid">
-    <div class="card"><h3><span class="dot" style="background:#3b82f6"></span>Big days cluster</h3><p>Missing the 10 best days in the S&P 500 over 20 years cuts your return roughly in half. Most occur within two weeks of the 10 worst days.</p></div>
-    <div class="card"><h3><span class="dot" style="background:#a855f7"></span>Intraday is noise</h3><p>Roughly 80% of S&P 500 single-day moves above 1% mean-revert within five trading days.</p></div>
-    <div class="card"><h3><span class="dot" style="background:#22c55e"></span>September drag</h3><p>September is the only month with a negative average S&P 500 return since 1950 (-0.7%).</p></div>
+    <div class="card"><h3><span class="dot" style="background:#3b82f6"></span>Path matters</h3><p>A 10% gain followed by a 10% decline leaves the position 1% below its starting value.</p></div>
+    <div class="card"><h3><span class="dot" style="background:#a855f7"></span>Reversal math</h3><p>A move from $100 to $101 is a 1% gain. Returning to $100 from $101 is a 0.99% decline.</p></div>
+    <div class="card"><h3><span class="dot" style="background:#22c55e"></span>Test a seasonal pattern</h3><p>Compare both the median return and the number of observations. One unusually large gain or loss can shift an average.</p></div>
   </div>
   <div class="section-title">Costs that quietly kill returns</div>
   <div class="grid">
-    <div class="card"><h3><span class="dot" style="background:#ef4444"></span>Bid-ask drag</h3><p>Active small-cap traders can pay 1-3% per round-trip in spread plus impact — wiping out most edges.</p></div>
-    <div class="card"><h3><span class="dot" style="background:#f59e0b"></span>Tax friction</h3><p>Short-term gains are taxed as ordinary income. Holding more than 1 year can save 10-20 points of after-tax return.</p></div>
-    <div class="card"><h3><span class="dot" style="background:#22d3ee"></span>Margin interest</h3><p>At 8% margin rates, a leveraged long needs to earn ~12% gross just to clear a 4% hurdle.</p></div>
+    <div class="card"><h3><span class="dot" style="background:#ef4444"></span>Bid-ask drag</h3><p>Buying at a $10.05 ask and immediately selling at a $9.95 bid costs $0.10 per share before fees or price movement.</p></div>
+    <div class="card"><h3><span class="dot" style="background:#f59e0b"></span>Trading frequency</h3><p>Twenty round trips at $5 in costs use $100 of capital before any trading gains or losses.</p></div>
+    <div class="card"><h3><span class="dot" style="background:#22d3ee"></span>Margin interest</h3><p>Borrowing $10,000 for a full year at a constant 8% simple annual rate costs $800, before fees.</p></div>
   </div>
   <div class="section-title">Behavior beats brilliance</div>
   <div class="grid">
-    <div class="card"><h3><span class="dot" style="background:#a855f7"></span>Overconfidence tax</h3><p>The most active 20% of retail accounts underperform buy-and-hold by ~6% per year (Barber and Odean).</p></div>
-    <div class="card"><h3><span class="dot" style="background:#22c55e"></span>Time in beats timing</h3><p>$10,000 in the S&P 500 from 2003 to 2023 grew to ~$64k if held; ~$29k if you missed the 10 best days.</p></div>
-    <div class="card"><h3><span class="dot" style="background:#3b82f6"></span>Process beats prediction</h3><p>Top systematic funds have win rates of 50-55%. The edge is in payoff asymmetry and discipline.</p></div>
+    <div class="card"><h3><span class="dot" style="background:#a855f7"></span>Persistent futures traders</h3><p>In a Brazilian equity-futures sample, 97% of people who started in 2013–15 and persisted for at least 300 days lost money. <a href="https://repec.eae.fea.usp.br/documentos/Chague_Losso_Giovannetti_47WP.pdf">Study and sample</a>.</p></div>
+    <div class="card"><h3><span class="dot" style="background:#22c55e"></span>Skill after fees</h3><p>In Taiwan from 1992–2006, fewer than 1% of day traders earned predictably positive abnormal returns after fees. <a href="https://escholarship.org/uc/item/7k75v0qx">Research paper</a>.</p></div>
+    <div class="card"><h3><span class="dot" style="background:#3b82f6"></span>Win rate and payoff</h3><p>With $150 average wins, $100 average losses, and zero costs, a 40% win rate breaks even.</p></div>
   </div>
-  <footer>Sources: SPIVA, Barber and Odean (2000), McLean and Pontiff (2016), Hartford Funds, S&P Dow Jones Indices. Educational only — not trading advice.</footer>
+  <footer>Sources: <a href="https://repec.eae.fea.usp.br/documentos/Chague_Losso_Giovannetti_47WP.pdf">Brazilian futures study</a> · <a href="https://escholarship.org/uc/item/7k75v0qx">Taiwan day-trader study</a> · <a href="https://www.spglobal.com/spdji/en/spiva/article/spiva-us-year-end-2024/">SPIVA U.S. scorecard</a>. <a href="https://investingstats.scheplick.com/">Explore long-run investing returns</a>.<nav class="app-links" aria-label="Related tools"><a href="https://research.scheplick.com/">All research tools</a><a href="https://research.scheplick.com/history">Market history timeline</a></nav></footer>
 </div>
+<script>
+const inputs=['rate','win','loss','cost'].map(id=>document.getElementById(id));
+function calculate(){
+ const out=document.getElementById('expectancy');
+ if(inputs.some(el=>el.value.trim()===''||!el.validity.valid)){out.textContent='Enter all four values and a win rate between 0 and 100.';return}
+ const [rate,win,loss,cost]=inputs.map(el=>el.valueAsNumber);
+ const expected=rate/100*win-(1-rate/100)*loss-cost;
+ const breakEven=(loss+cost)/(win+loss)*100;
+ let detail=win+loss===0?(cost===0?'Break-even at any win rate.':'Costs exceed payouts at every win rate.') : breakEven>100?'Costs exceed payouts at every win rate.':'Break-even win rate: '+breakEven.toFixed(2)+'%.';
+ out.textContent=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(expected)+' expected per trade. '+detail;
+}
+inputs.forEach(el=>el.addEventListener('input',calculate));calculate();
+</script>
 </body>
 </html>
